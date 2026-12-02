@@ -402,7 +402,7 @@
                       },
                       {
                         "type": "text",
-                        "text": "⚠️ 待補連結",
+                        "text": "⚠️ 待補連結｜待確認按鈕",
                         "color": "#7a828c",
                         "flex": 0,
                         "offsetTop": "-2px",
@@ -521,7 +521,7 @@
                       },
                       {
                         "type": "text",
-                        "text": "⚠️ 待補連結",
+                        "text": "⚠️ 待補連結｜待確認按鈕",
                         "color": "#7a828c",
                         "flex": 0,
                         "offsetTop": "-2px",

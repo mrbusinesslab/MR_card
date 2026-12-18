@@ -481,6 +481,8 @@ def mark_stage(stage):
 def handle_message(event):
     mark_stage("text_routing")
     user_msg = event.message.text.strip()
+    if user_msg == "呼叫電子名片":
+        user_msg = "電子名片"
     user_id = event.source.user_id if hasattr(event.source, "user_id") else "unknown"
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
@@ -488,10 +490,9 @@ def handle_message(event):
         if user_msg == "查資料":
             legacy.PENDING_SEARCH_USERS.discard(user_id)
             people_query_mode.enter(user_id)
-            reply(line_bot_api,event,TextMessage(text="查資料｜電子名片・BNI 人物資料\n\n請輸入姓名，例如「阮凱程」。\n可連續查詢不同人物，或點下方按鈕搜尋名片。\n\n傳「生活助理」可切回行程與待辦。", quick_reply=QuickReply(items=[
+            reply(line_bot_api,event,TextMessage(text="查資料｜電子名片・BNI 人物資料\n\n請輸入姓名，例如「阮凱程」。\n可連續查詢不同人物，或點下方按鈕搜尋名片。", quick_reply=QuickReply(items=[
                 QuickReplyItem(action=MessageAction(label="電子名片",text="電子名片")),
                 QuickReplyItem(action=MessageAction(label="展示",text="展示")),
-                QuickReplyItem(action=MessageAction(label="生活助理",text="生活助理")),
             ])))
             return
         if user_msg in ("電子名片","展示","最近查看的名片") or user_msg.startswith(("人物資料|","人物完整|","人物選單|","查客戶 ","追蹤更新|")):

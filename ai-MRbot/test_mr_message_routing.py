@@ -72,6 +72,16 @@ class HandlerTests(unittest.TestCase):
         self.send('林威');self.tasks.handle_text.assert_not_called();self.calendar.handle.assert_not_called()
         self.assertEqual(self.reply.call_args.args[2],['card','url'])
         self.assertNotIn(self.uid,self.pending)
+    def test_call_card_alias_and_hidden_assistant_shortcut(self):
+        self.send('呼叫電子名片')
+        self.assertIn(self.uid,self.pending)
+        self.tasks.handle_text.assert_not_called()
+        self.send('查資料')
+        actions = self.reply.call_args.args[2]['quick_reply']['items']
+        self.assertEqual([item['action']['text'] for item in actions],['電子名片','展示'])
+        self.send('生活助理')
+        self.tasks.handle_text.assert_called_once()
+
     def test_name_and_people_button_bypass_pending_postpone(self):
         self.send('林威');self.tasks.handle_text.assert_not_called()
         self.assertEqual(self.reply.call_args.args[2],'person-menu')

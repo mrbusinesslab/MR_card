@@ -580,6 +580,9 @@ def install_routes(app):
         from pathlib import Path
         secret=getenv('LIFEOS_CRON_KEY','')
         if not secret or not hmac.compare_digest(request.headers.get('Authorization',''),'Bearer '+secret): return {'error':'unauthorized'},401
+        # The MR helper now keeps Life OS available by typed command only.
+        if getenv('LIFEOS_STANDALONE','') != '1':
+            return {'error':'mr_lifeos_rich_menu_disabled'},409
         uid=getenv('LIFEOS_GOOGLE_USER_ID','')
         if not uid: return {'error':'test_user_missing'},400
         headers={'Authorization':'Bearer '+getenv('LINE_CHANNEL_ACCESS_TOKEN','')}

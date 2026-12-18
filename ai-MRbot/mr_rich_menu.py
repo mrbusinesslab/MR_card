@@ -1,4 +1,4 @@
-"""Install the approved four-button MR menu using the server's LINE token."""
+"""Install the approved three-button MR menu using the server's LINE token."""
 import base64
 import logging
 import os
@@ -6,23 +6,22 @@ from pathlib import Path
 import threading
 import requests
 
-NAME = 'MR four buttons 2026-10-11 v2'
-LABELS = ['生活助理', '官方網站', '查資料', '電子名片模板參考']
+NAME = 'MR three buttons 2026-12-18 v1'
+LABELS = ['官方網站', '呼叫電子名片', '查資料']
 STATUS = {'installed': False, 'state': 'pending', 'buttons': LABELS}
 _STARTED = False
 
 
 def menu_payload():
     actions = [
-        {'type': 'message', 'label': LABELS[0], 'text': '生活助理'},
-        {'type': 'uri', 'label': LABELS[1], 'uri': 'https://mrbusinesslab.github.io/official/MR/index.html#about'},
+        {'type': 'uri', 'label': LABELS[0], 'uri': 'https://mrbusinesslab.github.io/official/MR/index.html#about'},
+        {'type': 'message', 'label': LABELS[1], 'text': '電子名片'},
         {'type': 'message', 'label': LABELS[2], 'text': '查資料'},
-        {'type': 'uri', 'label': LABELS[3], 'uri': 'https://drive.google.com/file/d/1YP0dtyrpl9egS1NCSMpVVnHOfP7fO1hW/view?usp=sharing'},
     ]
-    return {'size': {'width': 1200, 'height': 810}, 'selected': True,
+    return {'size': {'width': 1200, 'height': 405}, 'selected': True,
             'name': NAME, 'chatBarText': '功能選單', 'areas': [
-                {'bounds': {'x': i % 2 * 600, 'y': i // 2 * 405,
-                            'width': 600, 'height': 405}, 'action': action}
+                {'bounds': {'x': i * 400, 'y': 0,
+                            'width': 400, 'height': 405}, 'action': action}
                 for i, action in enumerate(actions)]}
 
 
@@ -45,7 +44,7 @@ def install():
         api('POST', '/richmenu/validate', json=payload)
         menu = api('POST', '/richmenu', json=payload)
     mid = menu['richMenuId']
-    data = base64.b64decode((Path(__file__).parent / 'data/mr_four_menu.b64').read_text())
+    data = base64.b64decode((Path(__file__).parent / 'data/mr_three_menu.b64').read_text())
     if not created:
         content = requests.get('https://api-data.line.me/v2/bot/richmenu/' + mid + '/content',
                                headers=headers, timeout=(3, 10))
@@ -70,7 +69,7 @@ def install():
     if saved.get('areas') != payload['areas']:
         raise RuntimeError('Menu actions verification failed')
     STATUS.update(installed=True, state='verified', personal_menus_verified=len(members))
-    logging.getLogger(__name__).warning('MR four-button rich menu installed and verified')
+    logging.getLogger(__name__).warning('MR three-button rich menu installed and verified')
 
 
 def start(app):

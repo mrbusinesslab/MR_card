@@ -107,9 +107,7 @@ def main() -> int:
         if duplicates:
             errors.append(f"CASE_LIST 的 {label} 重複：{duplicates}")
 
-    cases_by_id = {item["case"]: item for item in cases}
     liff_owner: dict[str, str] = {}
-    shared_liff_ids: dict[str, str] = {}
     checked_images: set[Path] = set()
     for item in cases:
         case_id = str(item.get("case", ""))
@@ -179,12 +177,10 @@ def main() -> int:
                     )
 
         share_ids = []
-        share_uris = []
         for label, uri in card_actions(card):
             match = LIFF_RE.match(uri)
             if match and "分享" in label and "名片" in label:
                 share_ids.append(match.group(1))
-                share_uris.append(uri)
         unique_share_ids = sorted(set(share_ids))
         if len(unique_share_ids) != 1:
             errors.append(f"{case_id}: 分享按鈕必須有唯一 LIFF ID，目前是 {unique_share_ids}")
@@ -201,22 +197,11 @@ def main() -> int:
             errors.append(f"{case_id}: LIFF 沒有指向 {json_path.name}")
         if 'cache: "no-store"' not in content or "shareTargetPicker" not in content:
             errors.append(f"{case_id}: LIFF 缺少即時讀取或分享功能")
-        shared = item.get("shared_liff")
-        if shared:
-            owner = cases_by_id.get(shared, {})
-            if owner.get("shared_liff") != shared:
-                errors.append(f"{case_id}: 找不到共用 LIFF 的入口 {shared}")
-            for uri in share_uris:
-                params = parse_qs(urlparse(uri).query)
-                if params.get("case") != [case_id] or params.get("action") != ["share"]:
-                    errors.append(f"{case_id}: 共用 LIFF 分享網址應指定自己的 case 與 action=share")
-            if shared_liff_ids.setdefault(shared, share_id) != share_id:
-                errors.append(f"{case_id}: 共用 LIFF 的 ID 與入口不一致")
-
-        owner_case = shared or case_id
-        previous = liff_owner.setdefault(share_id, owner_case)
-        if previous != owner_case:
+        previous = liff_owner.get(share_id)
+        if previous:
             errors.append(f"LIFF ID {share_id} 同時用於 {previous} 與 {case_id}")
+        else:
+            liff_owner[share_id] = case_id
 
         expected_short = hashlib.sha256(f"mr-card:{case_id}".encode()).hexdigest()[:10]
         print(f"✓ {case_id}: {len(pages)} 頁，LIFF {share_id}，短碼 {expected_short}")

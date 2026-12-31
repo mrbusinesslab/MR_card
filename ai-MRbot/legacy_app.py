@@ -52,8 +52,8 @@ CASE_LIST = [
     {"case":"case18_煒達","num":18,"keyword":"煒達","alt":"劉煒達｜亞森銧國際法律事務所 所長","name_keywords":["煒達","劉煒達","劉 煒達"],"industry_keywords":["律師","法律","企業法律顧問","企業法務","勞資","亞森銧國際法律事務所","NL企基顧問"],"draft":True},
     {"case":"case20_灃益","num":20,"keyword":"灃益","alt":"巫灃益｜安美潔有限公司","name_keywords":["灃益","巫灃益","巫 灃益"],"industry_keywords":["企業清潔用品","清潔用品","紙品耗材","工具設備","企業採購","耗材採購","安美潔","安美潔有限公司"]},
     {"case":"case21_信綜","num":21,"keyword":"信綜","alt":"賴信綜｜悠始嚴選","name_keywords":["信綜","賴信綜","賴 信綜"],"industry_keywords":["辦公家具","人體工學椅","辦公空間規劃","悠始嚴選","GOODSHIT"],"draft":True},
-    {"case":"case22_美儀","num":22,"keyword":"美儀","alt":"何美儀｜可堤那窗藝設計","name_keywords":["美儀","何美儀","何 美儀"],"industry_keywords":["窗簾","百葉窗","窗飾","可堤那"],"draft":True,"shared_liff":"case22_美儀"},
-    {"case":"case25_奕訢","num":25,"keyword":"奕訢","alt":"陳奕訢｜傑詩室內設計","name_keywords":["奕訢","陳奕訢","陳 奕訢"],"industry_keywords":["室內設計","住宅設計","裝修","傑詩"],"draft":True,"shared_liff":"case22_美儀"},
+    {"case":"case22_美儀","num":22,"keyword":"美儀","alt":"何美儀｜可堤那窗藝設計","name_keywords":["美儀","何美儀","何 美儀"],"industry_keywords":["窗簾","百葉窗","窗飾","可堤那"],"draft":True,"liff_preview":True},
+    {"case":"case25_奕訢","num":25,"keyword":"奕訢","alt":"陳奕訢｜傑詩室內設計","name_keywords":["奕訢","陳奕訢","陳 奕訢"],"industry_keywords":["室內設計","住宅設計","裝修","傑詩"],"draft":True,"liff_preview":True},
 ]
 
 DEMO_KEYWORDS=["小如如","寧寧","鍾師富","傑哥","林威","竹勝"]

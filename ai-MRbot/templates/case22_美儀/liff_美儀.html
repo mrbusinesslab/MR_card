@@ -26,8 +26,8 @@
     const CARD_JSON_URL = "./card_美儀.json";
     const status = document.querySelector("#status");
 
-    async function loadLatestCard(jsonUrl = CARD_JSON_URL) {
-      const response = await fetch(jsonUrl, { cache: "no-store" });
+    async function loadLatestCard() {
+      const response = await fetch(CARD_JSON_URL, { cache: "no-store" });
       if (!response.ok) {
         throw new Error(`名片資料讀取失敗（HTTP ${response.status}）`);
       }
@@ -38,8 +38,8 @@
       return card;
     }
 
-    async function shareCard(jsonUrl = CARD_JSON_URL, altText = "何美儀｜可堤那窗藝設計") {
-      const card = await loadLatestCard(jsonUrl);
+    async function shareCard() {
+      const card = await loadLatestCard();
 
       if (!liff.isApiAvailable("shareTargetPicker")) {
         throw new Error("目前的 LINE 版本不支援好友分享功能");
@@ -48,7 +48,7 @@
       const res = await liff.shareTargetPicker([
         {
           type: "flex",
-          altText: altText,
+          altText: "何美儀｜可堤那窗藝設計",
           contents: card
         }
       ]);
@@ -61,13 +61,11 @@
       }
     }
 
-    const SHARED_CARDS = {"case22_美儀": "何美儀｜可堤那窗藝設計", "case25_奕訢": "陳奕訢｜傑詩室內設計"};
-
     async function openCard() {
       await liff.init({ liffId: LIFF_ID });
       const params = new URLSearchParams(window.location.search);
       const caseId = params.get("case") || "case22_美儀";
-      if (!Object.hasOwn(SHARED_CARDS, caseId)) throw new Error("找不到指定的電子名片");
+      if (caseId !== "case22_美儀") throw new Error("找不到指定的電子名片");
       if (params.get("action") !== "share") {
         const destination = new URL("https://mrbusinesslab.github.io/MR_card/mr-shared-card-page/");
         destination.searchParams.set("case", caseId);
@@ -78,10 +76,7 @@
         liff.login({ redirectUri: window.location.href });
         return;
       }
-      const [caseNumber, keyword] = caseId.split("_");
-      const jsonUrl = caseId === "case22_美儀" ? CARD_JSON_URL :
-        `https://mr-6c1r.onrender.com/liff/${caseNumber}/card_${encodeURIComponent(keyword)}.json`;
-      await shareCard(jsonUrl, SHARED_CARDS[caseId]);
+      await shareCard();
     }
 
     openCard().catch((error) => {

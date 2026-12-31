@@ -67,7 +67,8 @@ def share_liff_id(card: dict, json_path: Path) -> str:
 
 
 def render_loader(
-    *, title_name: str, liff_id: str, json_name: str, alt_text: str, preview_case: str = ""
+    *, title_name: str, liff_id: str, json_name: str, alt_text: str,
+    preview_case: str = "", shared_cards: dict[str, str] | None = None,
 ) -> str:
     safe_title = html.escape(title_name)
     launcher = ""
@@ -76,13 +77,22 @@ def render_loader(
         loadLatestCard(),
         liff.init({ liffId: LIFF_ID })
       ]);"""
-    if preview_case:
+    shared = shared_cards is not None
+    loader_args = "jsonUrl = CARD_JSON_URL" if shared else ""
+    share_args = 'jsonUrl = CARD_JSON_URL, altText = ' + json.dumps(alt_text, ensure_ascii=False) if shared else ""
+    fetch_url = "jsonUrl" if shared else "CARD_JSON_URL"
+    flex_alt = "altText" if shared else json.dumps(alt_text, ensure_ascii=False)
+    if shared:
         case_value = json.dumps(preview_case, ensure_ascii=False)
-        launcher = f"""async function openCard() {{
+        allowed_cases = json.dumps(shared_cards, ensure_ascii=False)
+        share_setup = "const card = await loadLatestCard(jsonUrl);"
+        launcher = f"""const SHARED_CARDS = {allowed_cases};
+
+    async function openCard() {{
       await liff.init({{ liffId: LIFF_ID }});
       const params = new URLSearchParams(window.location.search);
       const caseId = params.get("case") || {case_value};
-      if (caseId !== {case_value}) throw new Error("找不到指定的電子名片");
+      if (!Object.hasOwn(SHARED_CARDS, caseId)) throw new Error("找不到指定的電子名片");
       if (params.get("action") !== "share") {{
         const destination = new URL("https://mrbusinesslab.github.io/MR_card/mr-shared-card-page/");
         destination.searchParams.set("case", caseId);
@@ -93,12 +103,14 @@ def render_loader(
         liff.login({{ redirectUri: window.location.href }});
         return;
       }}
-      await shareCard();
+      const [caseNumber, keyword] = caseId.split("_");
+      const jsonUrl = caseId === {case_value} ? CARD_JSON_URL :
+        `https://mr-6c1r.onrender.com/liff/${{caseNumber}}/card_${{encodeURIComponent(keyword)}}.json`;
+      await shareCard(jsonUrl, SHARED_CARDS[caseId]);
     }}
 
     """
         launch_function = "openCard"
-        share_setup = "const card = await loadLatestCard();"
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -127,8 +139,8 @@ def render_loader(
     const CARD_JSON_URL = {json.dumps('./' + json_name, ensure_ascii=False)};
     const status = document.querySelector("#status");
 
-    async function loadLatestCard() {{
-      const response = await fetch(CARD_JSON_URL, {{ cache: "no-store" }});
+    async function loadLatestCard({loader_args}) {{
+      const response = await fetch({fetch_url}, {{ cache: "no-store" }});
       if (!response.ok) {{
         throw new Error(`名片資料讀取失敗（HTTP ${{response.status}}）`);
       }}
@@ -139,7 +151,7 @@ def render_loader(
       return card;
     }}
 
-    async function shareCard() {{
+    async function shareCard({share_args}) {{
       {share_setup}
 
       if (!liff.isApiAvailable("shareTargetPicker")) {{
@@ -149,7 +161,7 @@ def render_loader(
       const res = await liff.shareTargetPicker([
         {{
           type: "flex",
-          altText: {json.dumps(alt_text, ensure_ascii=False)},
+          altText: {flex_alt},
           contents: card
         }}
       ]);
@@ -174,7 +186,8 @@ def render_loader(
 
 def main() -> int:
     changed = 0
-    for case in load_cases():
+    cases = load_cases()
+    for case in cases:
         folder = TEMPLATES / case["case"]
         keyword = str(case["case"]).split("_", 1)[1]
         json_path = folder / f"card_{keyword}.json"
@@ -184,12 +197,17 @@ def main() -> int:
         card = json.loads(json_path.read_text(encoding="utf-8"))
         liff_id = share_liff_id(card, json_path.relative_to(ROOT))
         title_name = str(case.get("alt", keyword)).split("｜", 1)[0].strip() or keyword
+        group = case.get("shared_liff")
+        shared_cards = {
+            entry["case"]: entry["alt"] for entry in cases if entry.get("shared_liff") == group
+        } if group else None
         content = render_loader(
             title_name=title_name,
             liff_id=liff_id,
             json_name=json_path.name,
             alt_text=str(case.get("alt", title_name)),
-            preview_case=case["case"] if case.get("liff_preview") else "",
+            preview_case=case["case"] if group else "",
+            shared_cards=shared_cards,
         )
         old = liff_path.read_text(encoding="utf-8") if liff_path.exists() else ""
         if old != content:

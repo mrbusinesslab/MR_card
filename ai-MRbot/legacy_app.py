@@ -52,6 +52,7 @@ CASE_LIST = [
     {"case":"case18_煒達","num":18,"keyword":"煒達","alt":"劉煒達｜亞森銧國際法律事務所 所長","name_keywords":["煒達","劉煒達","劉 煒達"],"industry_keywords":["律師","法律","企業法律顧問","企業法務","勞資","亞森銧國際法律事務所","NL企基顧問"],"draft":True},
     {"case":"case20_灃益","num":20,"keyword":"灃益","alt":"巫灃益｜安美潔有限公司","name_keywords":["灃益","巫灃益","巫 灃益"],"industry_keywords":["企業清潔用品","清潔用品","紙品耗材","工具設備","企業採購","耗材採購","安美潔","安美潔有限公司"]},
     {"case":"case21_信綜","num":21,"keyword":"信綜","alt":"賴信綜｜悠始嚴選","name_keywords":["信綜","賴信綜","賴 信綜"],"industry_keywords":["辦公家具","人體工學椅","辦公空間規劃","悠始嚴選","GOODSHIT"],"draft":True},
+    {"case":"case22_美儀","num":22,"keyword":"美儀","alt":"何美儀｜可堤那窗藝設計","name_keywords":["美儀","何美儀","何 美儀"],"industry_keywords":["窗簾","百葉窗","窗飾","可堤那"],"draft":True,"liff_preview":True},
 ]
 
 DEMO_KEYWORDS=["小如如","寧寧","鍾師富","傑哥","林威","竹勝"]
@@ -427,3 +428,8 @@ def liff_煒達():return load_liff("case18_煒達/liff_煒達.html"),200,{"Conte
 def liff_灃益():return load_liff("case20_灃益/liff_灃益.html"),200,{"Content-Type":"text/html; charset=utf-8"}
 @app.route("/liff/case21/信綜")
 def liff_信綜():return load_liff("case21_信綜/liff_信綜.html"),200,{"Content-Type":"text/html; charset=utf-8"}
+
+
+@app.route("/liff/case22/美儀")
+def liff_美儀():
+    return load_liff("case22_美儀/liff_美儀.html"), 200, {"Content-Type": "text/html; charset=utf-8"}

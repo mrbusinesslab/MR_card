@@ -66,8 +66,39 @@ def share_liff_id(card: dict, json_path: Path) -> str:
     return unique[0]
 
 
-def render_loader(*, title_name: str, liff_id: str, json_name: str, alt_text: str) -> str:
+def render_loader(
+    *, title_name: str, liff_id: str, json_name: str, alt_text: str, preview_case: str = ""
+) -> str:
     safe_title = html.escape(title_name)
+    launcher = ""
+    launch_function = "shareCard"
+    share_setup = """const [card] = await Promise.all([
+        loadLatestCard(),
+        liff.init({ liffId: LIFF_ID })
+      ]);"""
+    if preview_case:
+        case_value = json.dumps(preview_case, ensure_ascii=False)
+        launcher = f"""async function openCard() {{
+      await liff.init({{ liffId: LIFF_ID }});
+      const params = new URLSearchParams(window.location.search);
+      const caseId = params.get("case") || {case_value};
+      if (caseId !== {case_value}) throw new Error("找不到指定的電子名片");
+      if (params.get("action") !== "share") {{
+        const destination = new URL("https://mrbusinesslab.github.io/MR_card/mr-shared-card-page/");
+        destination.searchParams.set("case", caseId);
+        window.location.replace(destination);
+        return;
+      }}
+      if (!liff.isInClient() && !liff.isLoggedIn()) {{
+        liff.login({{ redirectUri: window.location.href }});
+        return;
+      }}
+      await shareCard();
+    }}
+
+    """
+        launch_function = "openCard"
+        share_setup = "const card = await loadLatestCard();"
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -109,10 +140,7 @@ def render_loader(*, title_name: str, liff_id: str, json_name: str, alt_text: st
     }}
 
     async function shareCard() {{
-      const [card] = await Promise.all([
-        loadLatestCard(),
-        liff.init({{ liffId: LIFF_ID }})
-      ]);
+      {share_setup}
 
       if (!liff.isApiAvailable("shareTargetPicker")) {{
         throw new Error("目前的 LINE 版本不支援好友分享功能");
@@ -134,7 +162,7 @@ def render_loader(*, title_name: str, liff_id: str, json_name: str, alt_text: st
       }}
     }}
 
-    shareCard().catch((error) => {{
+    {launcher}{launch_function}().catch((error) => {{
       console.error("分享失敗", error);
       status.innerHTML = `<strong>目前無法分享名片</strong>${{error.message || "請稍後再試"}}`;
     }});
@@ -161,6 +189,7 @@ def main() -> int:
             liff_id=liff_id,
             json_name=json_path.name,
             alt_text=str(case.get("alt", title_name)),
+            preview_case=case["case"] if case.get("liff_preview") else "",
         )
         old = liff_path.read_text(encoding="utf-8") if liff_path.exists() else ""
         if old != content:

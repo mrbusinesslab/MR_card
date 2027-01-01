@@ -116,7 +116,7 @@
             "offsetBottom": "0px",
             "offsetStart": "0px",
             "offsetEnd": "0px",
-            "backgroundColor": "#f5eae1",
+            "backgroundColor": "#f5f5f3",
             "paddingAll": "15px",
             "paddingTop": "5px"
           }
@@ -240,7 +240,7 @@
             "offsetBottom": "0px",
             "offsetStart": "0px",
             "offsetEnd": "0px",
-            "backgroundColor": "#f5eae1",
+            "backgroundColor": "#f5f5f3",
             "paddingAll": "15px",
             "paddingTop": "5px"
           }
@@ -364,7 +364,7 @@
             "offsetBottom": "0px",
             "offsetStart": "0px",
             "offsetEnd": "0px",
-            "backgroundColor": "#f5eae1",
+            "backgroundColor": "#f5f5f3",
             "paddingAll": "15px",
             "paddingTop": "5px"
           }
@@ -488,7 +488,7 @@
             "offsetBottom": "0px",
             "offsetStart": "0px",
             "offsetEnd": "0px",
-            "backgroundColor": "#f5eae1",
+            "backgroundColor": "#f5f5f3",
             "paddingAll": "15px",
             "paddingTop": "5px"
           }

@@ -54,6 +54,7 @@ CASE_LIST = [
     {"case":"case21_信綜","num":21,"keyword":"信綜","alt":"賴信綜｜悠始嚴選","name_keywords":["信綜","賴信綜","賴 信綜"],"industry_keywords":["辦公家具","人體工學椅","辦公空間規劃","悠始嚴選","GOODSHIT"],"draft":True},
     {"case":"case22_美儀","num":22,"keyword":"美儀","alt":"何美儀｜可堤那窗藝設計","name_keywords":["美儀","何美儀","何 美儀"],"industry_keywords":["窗簾","百葉窗","窗飾","可堤那"],"draft":True,"liff_preview":True},
     {"case":"case25_奕訢","num":25,"keyword":"奕訢","alt":"陳奕訢｜傑詩室內設計","name_keywords":["奕訢","陳奕訢","陳 奕訢"],"industry_keywords":["室內設計","住宅設計","裝修","傑詩"],"draft":True,"liff_preview":True},
+    {"case":"case26_coco","num":26,"keyword":"coco","alt":"林晁儀｜謦暉音響","name_keywords":["coco","林晁儀","林 晁儀"],"industry_keywords":["活動音響","燈光舞台","謦暉音響"],"liff_preview":True},
 ]
 
 DEMO_KEYWORDS=["小如如","寧寧","鍾師富","傑哥","林威","竹勝"]
@@ -439,3 +440,8 @@ def liff_美儀():
 @app.route("/liff/case25/奕訢")
 def liff_奕訢():
     return load_liff("case25_奕訢/liff_奕訢.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
+@app.route("/liff/case26/coco")
+def liff_coco():
+    return load_liff("case26_coco/liff_coco.html"), 200, {"Content-Type": "text/html; charset=utf-8"}

@@ -55,6 +55,7 @@ CASE_LIST = [
     {"case":"case22_美儀","num":22,"keyword":"美儀","alt":"何美儀｜可堤那窗藝設計","name_keywords":["美儀","何美儀","何 美儀"],"industry_keywords":["窗簾","百葉窗","窗飾","可堤那"],"draft":True,"liff_preview":True},
     {"case":"case25_奕訢","num":25,"keyword":"奕訢","alt":"陳奕訢｜傑詩室內設計","name_keywords":["奕訢","陳奕訢","陳 奕訢"],"industry_keywords":["室內設計","住宅設計","裝修","傑詩"],"draft":True,"liff_preview":True},
     {"case":"case26_coco","num":26,"keyword":"coco","alt":"林晁儀｜謦暉音響","name_keywords":["coco","林晁儀","林 晁儀"],"industry_keywords":["活動音響","燈光舞台","謦暉音響"],"liff_preview":True},
+    {"case":"case27_duke","num":27,"keyword":"duke","alt":"林士庭 Duke｜堅果創意","name_keywords":["duke","Duke","林士庭","林 士庭"],"industry_keywords":["堅果創意","路遙圓創","心痛扭蛋機","品牌行銷","設計師玩具"],"liff_preview":True},
 ]
 
 DEMO_KEYWORDS=["小如如","寧寧","鍾師富","傑哥","林威","竹勝"]
@@ -445,3 +446,8 @@ def liff_奕訢():
 @app.route("/liff/case26/coco")
 def liff_coco():
     return load_liff("case26_coco/liff_coco.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
+@app.route("/liff/case27/duke")
+def liff_duke():
+    return load_liff("case27_duke/liff_duke.html"), 200, {"Content-Type": "text/html; charset=utf-8"}

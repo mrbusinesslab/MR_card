@@ -56,6 +56,7 @@ CASE_LIST = [
     {"case":"case25_奕訢","num":25,"keyword":"奕訢","alt":"陳奕訢｜傑詩室內設計","name_keywords":["奕訢","陳奕訢","陳 奕訢"],"industry_keywords":["室內設計","住宅設計","裝修","傑詩"],"draft":True,"liff_preview":True},
     {"case":"case26_coco","num":26,"keyword":"coco","alt":"林晁儀｜謦暉音響","name_keywords":["coco","林晁儀","林 晁儀"],"industry_keywords":["活動音響","燈光舞台","謦暉音響"],"liff_preview":True},
     {"case":"case27_duke","num":27,"keyword":"duke","alt":"林士庭 Duke｜堅果創意","name_keywords":["duke","Duke","林士庭","林 士庭"],"industry_keywords":["堅果創意","路遙圓創","心痛扭蛋機","品牌行銷","設計師玩具"],"liff_preview":True},
+    {"case":"case28_念誠","num":28,"keyword":"念誠","alt":"吳念誠（松鼠）｜羚煜科技","name_keywords":["念誠","吳念誠","吳 念誠","松鼠"],"industry_keywords":["羚煜科技","軟體開發","網站開發","App 開發","UI/UX"],"liff_preview":True},
 ]
 
 DEMO_KEYWORDS=["小如如","寧寧","鍾師富","傑哥","林威","竹勝"]
@@ -451,3 +452,8 @@ def liff_coco():
 @app.route("/liff/case27/duke")
 def liff_duke():
     return load_liff("case27_duke/liff_duke.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
+@app.route("/liff/case28/念誠")
+def liff_念誠():
+    return load_liff("case28_念誠/liff_念誠.html"), 200, {"Content-Type": "text/html; charset=utf-8"}
